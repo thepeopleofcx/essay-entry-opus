@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import CursorGlow from "@/components/CursorGlow";
 
 export const metadata: Metadata = {
   title: "What If It All Goes Right? — William & Mary",
@@ -19,6 +20,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
+        <CursorGlow />
+        <div className="noise-overlay" aria-hidden="true" />
         {children}
       </body>
     </html>

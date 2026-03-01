@@ -7,6 +7,9 @@
 :root {
   --background: #0A0A0A;
   --foreground: #F5F0E8;
+  --gold: #C9A55C;
+  --gold-light: #DEC07A;
+  --gold-dark: #A8824A;
 }
 
 * {
@@ -17,20 +20,167 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
   font-family: 'Inter', sans-serif;
-  line-height: 1.7;
+  line-height: 1.75;
+  overflow-x: hidden;
 }
 
+/* ─── Typography ─── */
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Cormorant Garamond', serif;
 }
 
 ::selection {
-  background-color: #C9A55C;
+  background-color: rgba(201, 165, 92, 0.75);
   color: #0A0A0A;
+}
+
+/* ─── Custom Scrollbar ─── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #0A0A0A; }
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 165, 92, 0.25);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover { background: #C9A55C; }
+
+/* ─── Noise Texture Overlay ─── */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* ─── Cursor Glow ─── */
+.cursor-glow {
+  position: fixed;
+  pointer-events: none;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle at center,
+    rgba(201, 165, 92, 0.055) 0%,
+    rgba(201, 165, 92, 0.018) 35%,
+    transparent 70%
+  );
+  z-index: 9997;
+  transition: opacity 0.5s ease;
+  will-change: transform;
+}
+
+/* ─── Gold Gradient Text ─── */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #DEC07A 0%, #C9A55C 40%, #B89048 70%, #DEC07A 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Gold Glow ─── */
+.gold-glow {
+  text-shadow:
+    0 0 20px rgba(201, 165, 92, 0.45),
+    0 0 60px rgba(201, 165, 92, 0.18),
+    0 0 120px rgba(201, 165, 92, 0.08);
+}
+
+/* ─── Glass Morphism ─── */
+.glass-panel {
+  background: rgba(18, 15, 10, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(201, 165, 92, 0.14);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(201, 165, 92, 0.10);
+}
+
+/* ─── Full Bleed (break out of max-width container) ─── */
+.full-bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+/* ─── Essay Prose ─── */
+.essay-body p {
+  margin-bottom: 1.5rem;
+  color: rgba(245, 240, 232, 0.80);
+  line-height: 1.85;
+  font-size: 1.0625rem;
+  letter-spacing: 0.01em;
+}
+
+.essay-body p:last-child {
+  margin-bottom: 0;
+}
+
+.essay-body p.font-semibold {
+  color: rgba(245, 240, 232, 0.95);
+}
+
+/* ─── Keyframes ─── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-10px) rotate(0.8deg); }
+  66% { transform: translateY(-5px) rotate(-0.5deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(1.04); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -400% center; }
+  100% { background-position: 400% center; }
+}
+
+@keyframes particle-rise {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.2; }
+  100% {
+    transform: translateY(-120px) translateX(15px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+.animate-float { animation: float 9s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
+.animate-shimmer {
+  background-size: 400% auto;
+  animation: shimmer 5s linear infinite;
+}
+
+/* ─── Horizontal scroll for timeline ─── */
+.horizontal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 165, 92, 0.3) transparent;
+}
+.horizontal-scroll::-webkit-scrollbar { height: 2px; }
+.horizontal-scroll::-webkit-scrollbar-track { background: transparent; }
+.horizontal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(201, 165, 92, 0.3);
+  border-radius: 1px;
 }
